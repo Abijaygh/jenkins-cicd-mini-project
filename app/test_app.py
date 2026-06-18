@@ -4,7 +4,7 @@ Run locally with:  pytest -v
 These same tests run automatically in the Jenkins `Test` stage.
 """
 
-from app import add, app
+from app import add, subtract, app
 
 
 def test_add():
@@ -31,3 +31,7 @@ def test_add_route():
     response = client.get("/add/4/5")
     assert response.status_code == 200
     assert response.get_json()["result"] == 9
+
+def test_subtract():
+    assert subtract(10, 4) == 6
+    assert subtract(0, 5) == -5
